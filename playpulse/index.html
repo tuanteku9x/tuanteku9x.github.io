@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11161d">
+<meta name="description" content="Independent analytics dashboard for discovering Astrocade games, creators and genre trends.">
+<title>PlayPulse — Astrocade Analytics</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/snapshot.js"></script>
+<script defer src="assets/history.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview" aria-label="PlayPulse overview"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>playpulse<span class="dot">.</span><small>ASTROCADE ANALYTICS</small></span></a>
+  <div class="side-group"><div class="nav-label">Discover</div>
+  <button class="nav active" data-view="overview"><span data-icon="dashboard"></span>Overview</button>
+  <button class="nav" data-view="games"><span data-icon="game"></span>Game rankings</button>
+  <button class="nav" data-view="creators"><span data-icon="users"></span>Creators</button>
+  <button class="nav" data-view="genres"><span data-icon="layers"></span>Genres</button>
+  <button class="nav" data-view="featured"><span data-icon="spark"></span>Featured games</button></div>
+  <div class="side-group"><div class="nav-label">Workspace</div>
+  <button class="nav" data-view="watchlist"><span data-icon="bookmark"></span>Watchlist <span class="nav-count" id="watchCount">0</span></button>
+  <button class="nav" data-view="compare"><span data-icon="compare"></span>Compare <span class="nav-count" id="compareCount">0</span></button>
+  <button class="nav" data-view="history"><span data-icon="history"></span>Daily history</button>
+  <button class="nav" data-view="calculator"><span data-icon="calculator"></span>Calculator</button></div>
+  <div class="side-bottom"><div class="status-dot"></div><div><b>Daily snapshots</b><small id="sideStamp">Loading…</small></div></div>
+  <div class="side-note">Independent dashboard. Not affiliated with Astrocade.</div>
+</aside>
+<div class="main">
+<header class="topbar"><button class="icon-btn mobile-menu" aria-label="Open menu" id="menu" data-icon="menu"></button><div class="breadcrumb"><span>Analytics</span><span>/</span><strong id="crumb">Overview</strong></div>
+  <div class="top-actions"><div class="search-wrap"><span data-icon="search"></span><input id="search" placeholder="Search games or creators" aria-label="Search games or creators" autocomplete="off"><kbd>/</kbd><div id="searchResults" class="search-results" hidden></div></div><button class="outline icon-text" id="refresh" title="Reload the latest published snapshot"><span data-icon="refresh"></span><span>Refresh</span></button></div>
+</header>
+<main id="content" tabindex="-1" aria-live="polite"></main>
+<footer>PlayPulse · <span id="footerStamp"></span> · Source: user-supplied AstroRanks archive / public data. <a href="https://www.astrocade.com/" target="_blank" rel="noopener">Astrocade ↗</a></footer>
+</div>
+</div>
+<div class="overlay" id="overlay" hidden></div><div id="toast" class="toast" role="status" hidden></div>
+<dialog id="detail"></dialog>
+</body></html>
