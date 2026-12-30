@@ -1,0 +1,34 @@
+name: PlayPulse daily data refresh
+on:
+  schedule:
+    - cron: "0 0 * * *" # 07:00 Vietnam time
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/playpulse-daily.yml'
+      - 'playpulse/scripts/refresh.py'
+permissions:
+  contents: write
+concurrency:
+  group: playpulse-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and validate current public rankings
+        run: python playpulse/scripts/refresh.py
+      - name: Save refreshed snapshot and daily history
+        run: |
+          git add playpulse/assets/snapshot.js playpulse/assets/snapshot.json playpulse/assets/history.js playpulse/assets/history.json playpulse/assets/history/
+          if ! git diff --cached --quiet; then
+            git config user.name "PlayPulse Snapshot Bot"
+            git config user.email "playpulse-bot@users.noreply.github.com"
+            git commit -m "PlayPulse: update daily game analytics"
+            git push origin HEAD:main
+          fi
