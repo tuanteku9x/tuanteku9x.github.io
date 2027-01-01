@@ -1,1 +1,1 @@
-window.PLAYPULSE_HISTORY=[{"date":"2026-12-30","updated":1798618772,"total":2550787240,"games":334469,"creators":27196},{"date":"2026-12-31","updated":1798692656,"total":2570755986,"games":339477,"creators":27919}];
+window.PLAYPULSE_HISTORY=[{"date":"2026-12-30","updated":1798618772,"total":2550787240,"games":334469,"creators":27196},{"date":"2026-12-31","updated":1798692656,"total":2570755986,"games":339477,"creators":27919},{"date":"2027-01-01","updated":1798780244,"total":2594408843,"games":345554,"creators":28695}];
